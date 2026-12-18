@@ -6,9 +6,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="./css/styles.css">
   <script src="js/script.js" defer></script>
-  <title>Page Title</title>
+  <title>Zápalkové hlavolamy</title>
 </head>
 <body>
-  <!-- Page content here -->
+  <header class="no-print">
+    <h1>Zápalkové hlavolamy</h1>
+    <nav aria-label="Hlavná navigácia">
+      <ul>
+        <li><a href="#game-section">Hra</a></li>
+        <li><a href="#instructions-section">Návod a pravidlá</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="game-section" class="no-print">
+
+      <h2 id="puzzle-title">Načítavam úlohu...</h2>
+        <p id="puzzle-description"></p>
+        <p id="puzzle-progress">Úloha: <span id="progress-text">0 / 0</span></p>
+
+        
+      <!-- Hracia plocha (tu sa budú vykresľovať SVG zápalky alebo Canvas) -->
+      <div id="game-board" aria-label="Hracia plocha pre zápalkové hlavolamy">
+        <!-- SVG/Canvas sa vloží cez JavaScript -->
+      </div>
+
+      <div class="controls">
+        <button type="button" id="btn-hint">Nápoveda</button>
+        <button type="button" id="btn-solution">Zobraziť riešenie</button>
+        <button type="button" id="btn-reset">Resetovať úlohu</button>
+        <button type="button" id="btn-next">Ďalšia úloha</button>
+      </div>
+
+    </section>
+
+    <section id="instructions-section">
+        <h2>Popis hry a návod</h2>
+        <p>
+          Cieľom hry je vyriešiť zápalkový hlavolam presúvaním, otáčaním alebo
+          prekrývaním zápaliek (napr. pri tvorbe znamienka „+“).
+        </p>
+    </section>
+
+  </main>
+
+  <footer class="no-print">
+    <p>&copy; 2026 Zápalkové hlavolamy — WEBTE1 Záverečné zadanie</p>
+  </footer>
 </body>
 </html>
