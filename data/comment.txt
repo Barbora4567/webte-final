@@ -1,0 +1,5 @@
+ukážka struktury (zapalky niesú spravne)
+
+x, y = stred zápalky
+rotation = uhol v stupňoch (0 = vodorovne, 90 = zvislo, prípadne 45 / -45 pre znak × alebo rímske V/X) Pre znak + jednoducho dáš dve zápalky na rovnaké (x, y) súradnice, jednu s rotation: 0 a druhú s rotation: 90.
+solutions je pole polí, aby si pri úlohe s viacerými riešeniami mohol ľahko zapísať viac platných konfigurácií
