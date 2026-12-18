@@ -8,6 +8,7 @@
   <script src="js/script.js" defer></script>
   <title>Zápalkové hlavolamy</title>
 </head>
+
 <body>
   <header class="no-print">
     <h1>Zápalkové hlavolamy</h1>
@@ -27,11 +28,13 @@
         <p id="puzzle-description"></p>
         <p id="puzzle-progress">Úloha: <span id="progress-text">0 / 0</span></p>
 
-        
+
       <!-- Hracia plocha (tu sa budú vykresľovať SVG zápalky alebo Canvas) -->
       <div id="game-board" aria-label="Hracia plocha pre zápalkové hlavolamy">
         <!-- SVG/Canvas sa vloží cez JavaScript -->
       </div>
+      <!-- Stavová hláška (výhra, nápoveda, chyba) -->
+      <div id="status-message" role="status" aria-live="polite"></div>
 
       <div class="controls">
         <button type="button" id="btn-hint">Nápoveda</button>
