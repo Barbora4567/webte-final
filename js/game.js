@@ -7,6 +7,14 @@ svg.setAttribute("viewBox", "0 0 800 350");
 svg.setAttribute("id", "svg");
 board.append(svg);
 
+/* 
+Button na otacanie zapalky.
+*/
+const rotate_btn = document.createElement("button");
+rotate_btn.id = "rotate-button";
+rotate_btn.textContent = "Otoč zápalku";
+board.append(rotate_btn);
+
 const length = 60;
 const thickness = 6;
 const headRx = 8;
@@ -36,6 +44,9 @@ function createAndDrawMatch(x, y, rot) {
     match.setAttribute("data-x", `${x}`);
     match.setAttribute("data-y", `${y}`);
     match.setAttribute("data-rot", `${rot}`);
+    match.setAttribute("data-startingx", `${x}`);
+    match.setAttribute("data-startingy", `${y}`);
+    match.setAttribute("data-startingrot", `${rot}`);
     // -rot pre rotaciu v protismere rucickovych hodiniek
     match.setAttribute("transform", `translate(${x}, ${y}) rotate(${-rot})`);
 
@@ -49,6 +60,36 @@ function renderQuiz(quizArray) {
         svg.append(match);
     }
 }
+
+function resetQuiz() {
+    const matchsticks = document.querySelectorAll("g");
+    for (const match of matchsticks) {
+        const x = match.dataset.startingx;
+        const y = match.dataset.startingy;
+        const rot = match.dataset.startingrot;
+
+        match.dataset.x = x;
+        match.dataset.y = y;
+        match.dataset.rot = rot;
+
+        console.log(match);
+
+        match.classList.add("resetting");
+
+        // Force the browser to apply the current styles
+        match.getBoundingClientRect();
+
+        match.setAttribute("transform", `translate(${x}, ${y}) rotate(${-rot})`);
+
+        match.addEventListener("transitionend", () => {
+            match.classList.remove("resetting");
+        }, { once: true });
+    }
+}
+
+document.getElementById("btn-reset").addEventListener("click", () => {
+    resetQuiz();
+});
 
 // test
 renderQuiz([[100, 50, 45], [160, 30, 0]]); 

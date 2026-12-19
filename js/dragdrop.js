@@ -15,6 +15,7 @@ svg.addEventListener("pointerdown", (event) => {
     const target = event.target.closest("g");
     
     if (!target) {
+        activeMatch = null;
         return;
     }
     
@@ -51,12 +52,23 @@ svg.addEventListener("pointermove", (event) => {
          `translate(${nextX}, ${nextY}) rotate(${-activeMatch.dataset.rot})`);
 });
 
-svg.addEventListener("pointerup", (event) => {
+svg.addEventListener("pointerup", () => {
     if (!isDragging) {
         return;
     }
 
     isDragging = false;
     document.body.classList.remove("dragging");
-    activeMatch = null;
+});
+
+rotate_btn.addEventListener("click", () => {
+    if (!activeMatch) {
+        return;
+    }
+
+    activeMatch.dataset.rot = Number(activeMatch.dataset.rot) + 45;
+    console.log(activeMatch.dataset.rot);
+    activeMatch.setAttribute("transform", 
+        `translate(${Number(activeMatch.dataset.x)}, ${Number(activeMatch.dataset.y)}) 
+        rotate(${Number(-activeMatch.dataset.rot)})`);
 });

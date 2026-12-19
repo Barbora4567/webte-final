@@ -150,6 +150,7 @@ button:disabled {
   overflow: hidden;
   touch-action: none; /*important!*/
   margin-bottom: 1rem;
+  position: relative;
 }
 
 #game-board svg,
@@ -159,8 +160,19 @@ button:disabled {
   display: block;
 }
 
+#rotate-button {
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  z-index: 10;
+}
+
 .matchstick {
   cursor: grab;
+}
+
+.resetting {
+  transition: transform 0.5s ease-out;
 }
 
 /* aby sa aj pri vybehnuti zo zapalky zanechal cursor grabbing*/
