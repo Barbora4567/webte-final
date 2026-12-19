@@ -159,6 +159,16 @@ button:disabled {
   display: block;
 }
 
+.matchstick {
+  cursor: grab;
+}
+
+/* aby sa aj pri vybehnuti zo zapalky zanechal cursor grabbing*/
+body.dragging,
+body.dragging * {
+  cursor: grabbing !important;
+}
+
 #status-message {
   min-height: 1.5rem;
   font-weight: 600;
