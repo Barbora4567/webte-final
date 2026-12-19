@@ -1,0 +1,88 @@
+{
+  "categories": [
+    { "id": "numeric", "name": "Numerické rovnice a nerovnice" },
+    { "id": "roman", "name": "Rímske číslice" },
+    { "id": "logic", "name": "Logické úlohy" }
+  ],
+  "puzzles": [
+    {
+      "id": "num-1",
+      "category": "numeric",
+      "title": "Rovnica s presunom 1 zápalky",
+      "description": "Presuň práve jednu zápalku tak, aby vznikla správna rovnica (6 + 4 = 4).",
+      "hint": "Skús urobiť zo šestky päťku alebo zmeniť výsledok.",
+      "maxMoves": 1,
+      "initialMatches": [
+        { "id": "m1", "x": 150, "y": 100, "rotation": 0 },
+        { "id": "m2", "x": 115, "y": 135, "rotation": 90 },
+        { "id": "m3", "x": 150, "y": 170, "rotation": 0 },
+        { "id": "m4", "x": 115, "y": 205, "rotation": 90 },
+        { "id": "m5", "x": 185, "y": 205, "rotation": 90 },
+        { "id": "m6", "x": 150, "y": 240, "rotation": 0 },
+        { "id": "m7", "x": 270, "y": 170, "rotation": 0 },
+        { "id": "m8", "x": 270, "y": 170, "rotation": 90 },
+        { "id": "m9", "x": 360, "y": 135, "rotation": 90 },
+        { "id": "m10", "x": 395, "y": 170, "rotation": 0 },
+        { "id": "m11", "x": 430, "y": 135, "rotation": 90 },
+        { "id": "m12", "x": 430, "y": 205, "rotation": 90 },
+        { "id": "m13", "x": 510, "y": 155, "rotation": 0 },
+        { "id": "m14", "x": 510, "y": 185, "rotation": 0 },
+        { "id": "m15", "x": 600, "y": 135, "rotation": 90 },
+        { "id": "m16", "x": 635, "y": 170, "rotation": 0 },
+        { "id": "m17", "x": 670, "y": 135, "rotation": 90 },
+        { "id": "m18", "x": 670, "y": 205, "rotation": 90 }
+      ],
+      "solutions": [
+        [
+          { "id": "m1", "x": 150, "y": 100, "rotation": 0 },
+          { "id": "m2", "x": 115, "y": 135, "rotation": 90 },
+          { "id": "m3", "x": 150, "y": 170, "rotation": 0 },
+          { "id": "m4", "x": 185, "y": 135, "rotation": 90 },
+          { "id": "m5", "x": 185, "y": 205, "rotation": 90 },
+          { "id": "m6", "x": 150, "y": 240, "rotation": 0 },
+          { "id": "m7", "x": 270, "y": 170, "rotation": 0 },
+          { "id": "m8", "x": 270, "y": 170, "rotation": 90 }
+        ],
+        [
+          { "id": "m1", "x": 150, "y": 100, "rotation": 0 },
+          { "id": "m2", "x": 115, "y": 135, "rotation": 90 },
+          { "id": "m3", "x": 150, "y": 170, "rotation": 0 },
+          { "id": "m4", "x": 115, "y": 205, "rotation": 90 },
+          { "id": "m5", "x": 185, "y": 205, "rotation": 90 },
+          { "id": "m6", "x": 150, "y": 240, "rotation": 0 },
+          { "id": "m7", "x": 270, "y": 170, "rotation": 0 }
+        ]
+      ]
+    },
+    {
+      "id": "rom-1",
+      "category": "roman",
+      "title": "Rímska rovnica",
+      "description": "Presuň jednu zápalku tak, aby rovnica X = VIII - II platila.",
+      "hint": "Zmenou znamienka alebo čísla na pravej strane dostaneš správny výsledok.",
+      "maxMoves": 1,
+      "initialMatches": [
+        { "id": "r1", "x": 150, "y": 170, "rotation": 45 },
+        { "id": "r2", "x": 150, "y": 170, "rotation": -45 }
+      ],
+      "solutions": [
+        [
+          { "id": "r1", "x": 150, "y": 170, "rotation": 45 },
+          { "id": "r2", "x": 150, "y": 170, "rotation": -45 }
+        ]
+      ]
+    },
+    {
+      "id": "log-1",
+      "category": "logic",
+      "title": "Zmeň počet štvorcov",
+      "description": "Presuň 2 zápalky tak, aby vznikli presne 4 rovnaké štvorce.",
+      "hint": "Skús rozložiť rohy do diagonálnej štruktúry.",
+      "maxMoves": 2,
+      "initialMatches": [],
+      "solutions": [
+        []
+      ]
+    }
+  ]
+}
