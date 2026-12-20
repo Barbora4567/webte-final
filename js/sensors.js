@@ -1,4 +1,4 @@
-export function initSensors({ onShowSolution, onResetPuzzle }) {
+function initSensors({ onShowSolution, onResetPuzzle }) {
   let lastTiltTrigger = 0;
   let shakeCount = 0;
   let lastShakeTime = 0;

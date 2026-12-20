@@ -12,7 +12,7 @@ function savePlayed(data) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
-export function markPuzzlePlayed(category, puzzleId) {
+function markPuzzlePlayed(category, puzzleId) {
   const played = loadPlayed();
   if (!played[category]) {
     played[category] = [];
@@ -23,7 +23,7 @@ export function markPuzzlePlayed(category, puzzleId) {
   }
 }
 
-export function getNextPuzzle(category, allPuzzles) {
+function getNextPuzzle(category, allPuzzles) {
   const categoryPuzzles = allPuzzles.filter((p) => p.category === category);
   if (categoryPuzzles.length === 0) return null;
 
@@ -43,7 +43,7 @@ export function getNextPuzzle(category, allPuzzles) {
   return available[randomIndex];
 }
 
-export function getCategoryProgress(category, allPuzzles) {
+function getCategoryProgress(category, allPuzzles) {
   const categoryPuzzles = allPuzzles.filter((p) => p.category === category);
   const played = loadPlayed();
   const playedIds = played[category] || [];
