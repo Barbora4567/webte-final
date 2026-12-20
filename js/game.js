@@ -2,7 +2,13 @@ const svg_namespace = "http://www.w3.org/2000/svg";
 const board = document.getElementById("game-board");
 const matchsticks = []; // sluzi na uchovanie povodneho poradia
 const statusMessage = document.getElementById("status-message");
+const puzzleTitle = document.getElementById("puzzle-title");
+const puzzleDescription = document.getElementById("puzzle-description");
+const puzzleCategoryProgress = document.getElementById("progress-text");
+
 let currentPuzzle = null;
+let hintClicked = false;
+let allPuzzles;
 
 // counter kolkokrat pouzivatel klikol na "Zobrazit riesenie" aby sa dalo prepinat
 // medzi viacerymi moznymi rieseniami
@@ -67,16 +73,6 @@ async function loadPuzzlesJson() {
     return puzzles;
 }
 
-async function extractPuzzleArray(puzzleId) {
-    const puzzlesObject = await loadPuzzlesJson();
-
-    for (const puzzle of puzzlesObject.puzzles) {
-        if (puzzle.id === puzzleId) {
-            return puzzle;
-        }
-    }
-}
-
 // puzzleArray parameter ma predpokladanu formu [[x,y,rot], ...]
 function renderQuiz(puzzleArray) {
     svg.replaceChildren();
@@ -127,28 +123,49 @@ function showSolution(currentPuzzle, solutionsIndex) {
     }
 }
 
+function puzzleTitleDescription(currentPuzzle) {
+    if (currentPuzzle) {
+        puzzleTitle.textContent = currentPuzzle.title;
+        puzzleDescription.textContent = currentPuzzle.description;
+    }
+    else {
+        puzzleTitle.textContent = "Nie je vybraný hlavolam!";
+        puzzleDescription.textContent = "Vyberte si prosím hlavolam.";
+    }
+}
+
+async function initialize() {
+    allPuzzles = (await loadPuzzlesJson()).puzzles;
+    puzzleTitleDescription(currentPuzzle);
+}
+
 document.getElementById("btn-reset").addEventListener("click", () => {
+    if (!currentPuzzle) {
+        statusMessage.textContent = "Aktuálne nie je vybraný žiadny hlavolam.";
+        return;
+    }
     statusMessage.textContent = "";
     resetQuiz();
 });
 
-//temporary
-let counter = 0;
 document.getElementById("btn-next").addEventListener("click", async () => {
     statusMessage.textContent = "";
 
-    //TODO: vybranie ID pre dalsi puzzle, pre testovacie uceli zatial counter + array
-    counter += 1; 
-    counter %= 3;
-    const ids = ["num-1", "rom-2", "log-1"];
-    const puzzle = await extractPuzzleArray(ids[counter]);
+    const puzzle = getNextPuzzle("numeric", allPuzzles);
+    
     renderQuiz(puzzle.initialMatches);
     currentPuzzle = puzzle;
+    puzzleTitleDescription(currentPuzzle);
+
+    markPuzzlePlayed("numeric", currentPuzzle.id);
+    const progress = getCategoryProgress("numeric", allPuzzles);
+    puzzleCategoryProgress.textContent = `${progress.played} / ${progress.total}`;
     solutionIndex = 0;
 });
 
 document.getElementById("btn-solution").addEventListener("click", () => {
     if (!currentPuzzle) {
+        statusMessage.textContent = "Aktuálne nie je vybraný žiadny hlavolam.";
         return;
     }
 
@@ -174,3 +191,20 @@ document.getElementById("btn-solution").addEventListener("click", () => {
     showSolution(currentPuzzle, solutionIndex);
     solutionIndex += 1;
 });
+
+document.getElementById("btn-hint").addEventListener("click", () => {
+    if (!currentPuzzle) {
+        statusMessage.textContent = "Aktuálne nie je vybraný žiadny hlavolam.";
+        return;
+    }
+    else if (hintClicked) {
+        statusMessage.textContent = "";
+        hintClicked = false;
+    }
+    else {
+    statusMessage.textContent = currentPuzzle.hint;
+    hintClicked = true;
+    }
+});
+
+initialize();
