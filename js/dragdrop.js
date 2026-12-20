@@ -20,6 +20,11 @@ svg.addEventListener("pointerdown", (event) => {
     }
     
     activeMatch = target;
+
+    if (activeMatch.classList.contains("resetting")) {
+        activeMatch.classList.remove("resetting");
+    }
+    
     isDragging = true;
 
     // zobraz aktualne vybranu zapalku on-top
@@ -67,7 +72,6 @@ rotate_btn.addEventListener("click", () => {
     }
 
     activeMatch.dataset.rot = Number(activeMatch.dataset.rot) + 45;
-    console.log(activeMatch.dataset.rot);
     activeMatch.setAttribute("transform", 
         `translate(${Number(activeMatch.dataset.x)}, ${Number(activeMatch.dataset.y)}) 
         rotate(${Number(-activeMatch.dataset.rot)})`);
