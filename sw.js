@@ -7,6 +7,9 @@ const ASSETS = [
   "./js/script.js",
   "./js/storage.js",
   "./js/sensors.js",
+  "./js/game.js",
+  "./js/dragdrop.js",
+  "./js/recorder.js",
   "./manifest.json",
   "./favicon.png"
 ];
