@@ -1,5 +1,12 @@
 const svg_namespace = "http://www.w3.org/2000/svg";
 const board = document.getElementById("game-board");
+const matchsticks = []; // sluzi na uchovanie povodneho poradia
+const statusMessage = document.getElementById("status-message");
+let currentPuzzle = null;
+
+// counter kolkokrat pouzivatel klikol na "Zobrazit riesenie" aby sa dalo prepinat
+// medzi viacerymi moznymi rieseniami
+let solutionIndex = 0; 
 
 // vlozenie svg do game-board TODO: musim este doriesit responzivitu 
 const svg = document.createElementNS(svg_namespace, "svg");
@@ -50,15 +57,43 @@ function createAndDrawMatch(x, y, rot) {
     // -rot pre rotaciu v protismere rucickovych hodiniek
     match.setAttribute("transform", `translate(${x}, ${y}) rotate(${-rot})`);
 
+    matchsticks.push(match);
     return match;
 }
 
-// quizArray parameter ma predpokladanu formu [[x,y,rot], ...]
-function renderQuiz(quizArray) {
-    for (const point of quizArray) {
+async function loadPuzzlesJson() {
+    const response = await fetch("data/puzzles.json");
+    const puzzles = await response.json();
+    return puzzles;
+}
+
+async function extractPuzzleArray(puzzleId) {
+    const puzzlesObject = await loadPuzzlesJson();
+
+    for (const puzzle of puzzlesObject.puzzles) {
+        if (puzzle.id === puzzleId) {
+            return puzzle;
+        }
+    }
+}
+
+// puzzleArray parameter ma predpokladanu formu [[x,y,rot], ...]
+function renderQuiz(puzzleArray) {
+    svg.replaceChildren();
+    matchsticks.length = 0;
+    for (const point of puzzleArray) {
         const match = createAndDrawMatch(point[0], point[1], point[2]);
         svg.append(match);
     }
+}
+
+function moveMatchAnimated(match, x, y, rot) {
+    match.classList.add("resetting");
+
+    // Force the browser to apply the current styles
+    match.getBoundingClientRect();
+
+    match.setAttribute("transform", `translate(${x}, ${y}) rotate(${-rot})`);
 }
 
 function resetQuiz() {
@@ -72,24 +107,70 @@ function resetQuiz() {
         match.dataset.y = y;
         match.dataset.rot = rot;
 
-        console.log(match);
+        moveMatchAnimated(match, x, y, rot);
+    }
+}
 
-        match.classList.add("resetting");
+function showSolution(currentPuzzle, solutionsIndex) {
+    for (let ii = 0; ii < matchsticks.length; ii++) {
+        console.log(ii);
+        console.log(matchsticks.length);
+        const destX = currentPuzzle.solutions[solutionsIndex][ii][0];
+        const destY = currentPuzzle.solutions[solutionsIndex][ii][1];
+        const destRot = currentPuzzle.solutions[solutionsIndex][ii][2];
 
-        // Force the browser to apply the current styles
-        match.getBoundingClientRect();
+        matchsticks[ii].dataset.x = destX;
+        matchsticks[ii].dataset.y = destY;
+        matchsticks[ii].dataset.rot = destRot;
 
-        match.setAttribute("transform", `translate(${x}, ${y}) rotate(${-rot})`);
-
-        match.addEventListener("transitionend", () => {
-            match.classList.remove("resetting");
-        }, { once: true });
+        moveMatchAnimated(matchsticks[ii], destX, destY, destRot);
     }
 }
 
 document.getElementById("btn-reset").addEventListener("click", () => {
+    statusMessage.textContent = "";
     resetQuiz();
 });
 
-// test
-renderQuiz([[100, 50, 45], [160, 30, 0]]); 
+//temporary
+let counter = 0;
+document.getElementById("btn-next").addEventListener("click", async () => {
+    statusMessage.textContent = "";
+
+    //TODO: vybranie ID pre dalsi puzzle, pre testovacie uceli zatial counter + array
+    counter += 1; 
+    counter %= 3;
+    const ids = ["num-1", "rom-2", "log-1"];
+    const puzzle = await extractPuzzleArray(ids[counter]);
+    renderQuiz(puzzle.initialMatches);
+    currentPuzzle = puzzle;
+    solutionIndex = 0;
+});
+
+document.getElementById("btn-solution").addEventListener("click", () => {
+    if (!currentPuzzle) {
+        return;
+    }
+
+    let numSolutions = currentPuzzle.solutions.length;
+    solutionIndex %= numSolutions;
+
+    /* Note: Animacia spravneho riesenia z vychodzej pozicie je zatial nefunkcna. 
+
+    resetQuiz();
+    setTimeout(function(){
+        showSolution(currentPuzzle, solutionIndex);
+    }, 750); 
+    */
+    if (numSolutions > 1) {
+        statusMessage.textContent = 
+            `Riešenie ${solutionIndex + 1}/${numSolutions}.
+            Klikni znovu pre zobrazenie ďalšieho riešenia.`
+    }
+    else {
+        statusMessage.textContent = `Riešenie ${solutionIndex + 1}/${numSolutions}`;
+    }
+    
+    showSolution(currentPuzzle, solutionIndex);
+    solutionIndex += 1;
+});
