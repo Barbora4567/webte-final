@@ -5,10 +5,13 @@ const statusMessage = document.getElementById("status-message");
 const puzzleTitle = document.getElementById("puzzle-title");
 const puzzleDescription = document.getElementById("puzzle-description");
 const puzzleCategoryProgress = document.getElementById("progress-text");
+const categorySelect = document.getElementById("category-select");
+const buttonNext = document.getElementById("btn-next");
 
 let currentPuzzle = null;
 let hintClicked = false;
 let allPuzzles;
+let selectedCategory = "numeric";
 
 // counter kolkokrat pouzivatel klikol na "Zobrazit riesenie" aby sa dalo prepinat
 // medzi viacerymi moznymi rieseniami
@@ -109,8 +112,6 @@ function resetQuiz() {
 
 function showSolution(currentPuzzle, solutionsIndex) {
     for (let ii = 0; ii < matchsticks.length; ii++) {
-        console.log(ii);
-        console.log(matchsticks.length);
         const destX = currentPuzzle.solutions[solutionsIndex][ii][0];
         const destY = currentPuzzle.solutions[solutionsIndex][ii][1];
         const destRot = currentPuzzle.solutions[solutionsIndex][ii][2];
@@ -136,7 +137,7 @@ function puzzleTitleDescription(currentPuzzle) {
 
 async function initialize() {
     allPuzzles = (await loadPuzzlesJson()).puzzles;
-    puzzleTitleDescription(currentPuzzle);
+    buttonNext.click();
 }
 
 document.getElementById("btn-reset").addEventListener("click", () => {
@@ -148,17 +149,17 @@ document.getElementById("btn-reset").addEventListener("click", () => {
     resetQuiz();
 });
 
-document.getElementById("btn-next").addEventListener("click", async () => {
+buttonNext.addEventListener("click", async () => {
     statusMessage.textContent = "";
 
-    const puzzle = getNextPuzzle("numeric", allPuzzles);
+    const puzzle = getNextPuzzle(selectedCategory, allPuzzles);
     
     renderQuiz(puzzle.initialMatches);
     currentPuzzle = puzzle;
     puzzleTitleDescription(currentPuzzle);
 
-    markPuzzlePlayed("numeric", currentPuzzle.id);
-    const progress = getCategoryProgress("numeric", allPuzzles);
+    markPuzzlePlayed(selectedCategory, currentPuzzle.id);
+    const progress = getCategoryProgress(selectedCategory, allPuzzles);
     puzzleCategoryProgress.textContent = `${progress.played} / ${progress.total}`;
     solutionIndex = 0;
 });
@@ -205,6 +206,11 @@ document.getElementById("btn-hint").addEventListener("click", () => {
     statusMessage.textContent = currentPuzzle.hint;
     hintClicked = true;
     }
+});
+
+categorySelect.addEventListener("change", (event) => {
+    selectedCategory = event.target.value;
+    buttonNext.click();
 });
 
 initialize();
