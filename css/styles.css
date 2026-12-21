@@ -94,7 +94,7 @@ section {
     justify-content: space-between;
     align-items: flex-start;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 13px;
 }
 
 .category-selection {
