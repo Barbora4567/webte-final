@@ -70,6 +70,9 @@ rotate_btn.addEventListener("click", () => {
     if (!activeMatch) {
         return;
     }
+    if (activeMatch.classList.contains("resetting")) {
+        activeMatch.classList.remove("resetting");
+    }
 
     activeMatch.dataset.rot = Number(activeMatch.dataset.rot) + 45;
     activeMatch.setAttribute("transform", 
