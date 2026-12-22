@@ -64,6 +64,12 @@ svg.addEventListener("pointerup", () => {
 
     isDragging = false;
     document.body.classList.remove("dragging");
+
+    if (checkCurrentConfiguration(
+        getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 5
+    )) {
+        statusMessage.textContent = "Správne riešenie!";
+    }
 });
 
 rotate_btn.addEventListener("click", () => {
@@ -78,4 +84,10 @@ rotate_btn.addEventListener("click", () => {
     activeMatch.setAttribute("transform", 
         `translate(${Number(activeMatch.dataset.x)}, ${Number(activeMatch.dataset.y)}) 
         rotate(${Number(-activeMatch.dataset.rot)})`);
+
+    if (checkCurrentConfiguration(
+        getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 5
+    )) {
+        statusMessage.textContent = "Správne riešenie!";
+    }
 });
