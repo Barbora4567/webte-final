@@ -26,7 +26,7 @@ function drawRecordingFrame() {
         // presunutie origin na zapalku a rotacia priestoru o uhol rot
         ctx.save();
         ctx.translate(Number(x), Number(y));
-        ctx.rotate(Number(rot) * Math.PI / 180);
+        ctx.rotate(Number(-rot) * Math.PI / 180);
 
         // vykreslenie palicky zapalky
         ctx.fillStyle = "#D2A679";
@@ -95,12 +95,14 @@ function stopRecording() {
 
 recordBtn.addEventListener("click", () => {
     if (recording) {
+        statusMessage.textContent = "Nahrávanie ukončené!";
         stopRecording();
         recording = false;
-        statusMessage.textContent = "Nahrávanie ukončené!";
     }
-    startRecording();
-    recording = true;
-    statusMessage.textContent = "Nahrávanie spustené! Pre ukončenie klikni\
-        znovu na tlačidlo, vyrieš hlavolam alebo prejdi na ďalší hlavolam.";
+    else {
+        startRecording();
+        recording = true;
+        statusMessage.textContent = "Nahrávanie spustené! Pre ukončenie klikni\
+            znovu na tlačidlo, vyrieš hlavolam alebo prejdi na ďalší hlavolam.";
+    }
 });

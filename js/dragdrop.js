@@ -18,6 +18,10 @@ svg.addEventListener("pointerdown", (event) => {
         activeMatch = null;
         return;
     }
+    else if (disableDragDrop) {
+        statusMessage.textContent = "Pri zobrazení riešenia je pohyb zápaliek vypnutý!";
+        return;
+    }
     
     activeMatch = target;
 
@@ -66,9 +70,10 @@ svg.addEventListener("pointerup", () => {
     document.body.classList.remove("dragging");
 
     if (checkCurrentConfiguration(
-        getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 5
+        getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 8
     )) {
         statusMessage.textContent = "Správne riešenie!";
+        disableDragDrop = true;
         if (recording) {
             stopRecording();
         }
@@ -83,17 +88,24 @@ rotate_btn.addEventListener("click", () => {
         activeMatch.classList.remove("resetting");
     }
 
-    activeMatch.dataset.rot = Number(activeMatch.dataset.rot) + 45;
-    activeMatch.setAttribute("transform", 
-        `translate(${Number(activeMatch.dataset.x)}, ${Number(activeMatch.dataset.y)}) 
-        rotate(${Number(-activeMatch.dataset.rot)})`);
-
     if (checkCurrentConfiguration(
-        getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 5
+        getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 8
     )) {
         statusMessage.textContent = "Správne riešenie!";
+        disableDragDrop = true;
         if (recording) {
             stopRecording();
         }
     }
+
+    if (showingSolution || disableDragDrop) {
+        disableDragDrop = true;
+        statusMessage.textContent = "Pri zobrazení riešenia je pohyb zápaliek vypnutý!";
+        return;
+    }
+
+    activeMatch.dataset.rot = Number(activeMatch.dataset.rot) + 45;
+    activeMatch.setAttribute("transform", 
+        `translate(${Number(activeMatch.dataset.x)}, ${Number(activeMatch.dataset.y)}) 
+        rotate(${Number(-activeMatch.dataset.rot)})`);
 });

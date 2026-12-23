@@ -12,6 +12,8 @@ let currentPuzzle = null;
 let hintClicked = false;
 let allPuzzles;
 let selectedCategory = "numeric";
+let disableDragDrop = false;
+let showingSolution = false; 
 
 // counter kolkokrat pouzivatel klikol na "Zobrazit riesenie" aby sa dalo prepinat
 // medzi viacerymi moznymi rieseniami
@@ -148,6 +150,8 @@ document.getElementById("btn-reset").addEventListener("click", () => {
     statusMessage.textContent = "";
     resetQuiz();
     hintClicked = false;
+    disableDragDrop = false;
+    showingSolution = false;
 });
 
 buttonNext.addEventListener("click", async () => {
@@ -164,6 +168,8 @@ buttonNext.addEventListener("click", async () => {
     puzzleCategoryProgress.textContent = `${progress.played} / ${progress.total}`;
     solutionIndex = 0;
     hintClicked = false;
+    disableDragDrop = false;
+    showingSolution = false;
     if (recording) {
         stopRecording();
     }
@@ -195,6 +201,8 @@ document.getElementById("btn-solution").addEventListener("click", () => {
     }
     
     showSolution(currentPuzzle, solutionIndex);
+    disableDragDrop = true;
+    showingSolution = true;
     solutionIndex += 1;
 });
 
