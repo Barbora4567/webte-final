@@ -69,6 +69,9 @@ svg.addEventListener("pointerup", () => {
         getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 5
     )) {
         statusMessage.textContent = "Správne riešenie!";
+        if (recording) {
+            stopRecording();
+        }
     }
 });
 
@@ -89,5 +92,8 @@ rotate_btn.addEventListener("click", () => {
         getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 5
     )) {
         statusMessage.textContent = "Správne riešenie!";
+        if (recording) {
+            stopRecording();
+        }
     }
 });

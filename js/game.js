@@ -17,7 +17,7 @@ let selectedCategory = "numeric";
 // medzi viacerymi moznymi rieseniami
 let solutionIndex = 0; 
 
-// vlozenie svg do game-board TODO: musim este doriesit responzivitu 
+// vlozenie svg do game-board
 const svg = document.createElementNS(svg_namespace, "svg");
 svg.setAttribute("viewBox", "0 0 800 350");
 svg.setAttribute("id", "svg");
@@ -164,6 +164,9 @@ buttonNext.addEventListener("click", async () => {
     puzzleCategoryProgress.textContent = `${progress.played} / ${progress.total}`;
     solutionIndex = 0;
     hintClicked = false;
+    if (recording) {
+        stopRecording();
+    }
 });
 
 document.getElementById("btn-solution").addEventListener("click", () => {
