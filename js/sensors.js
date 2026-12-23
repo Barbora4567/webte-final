@@ -7,6 +7,9 @@ function initSensors({ onShowSolution, onResetPuzzle }) {
     const gamma = event.gamma; // tilting left/right (-90 to 90)
     if (gamma === null) return;
 
+    //debuggin line:
+    //document.getElementById("status-message").textContent = "gamma: " + Math.round(gamma);
+
     const now = Date.now();
     // tilting left (< -35 deg),  (cooldown 2s)
     if (gamma < -35 && now - lastTiltTrigger > 2000) {
@@ -26,7 +29,7 @@ function initSensors({ onShowSolution, onResetPuzzle }) {
     );
 
     // stronger shake?
-    if (totalAccel > 18) {
+    if (totalAccel > 14) {
       const now = Date.now();
       if (now - lastShakeTime > 250 && now - lastShakeTime < 1200) {
         shakeCount += 1;
@@ -67,3 +70,29 @@ function initSensors({ onShowSolution, onResetPuzzle }) {
 
   return { requestPermissions };
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const statusEl = document.getElementById("status-message");
+
+  const sensors = initSensors({
+    onShowSolution: () => {
+      document.getElementById("btn-solution")?.click();
+    },
+    onResetPuzzle: () => {
+      document.getElementById("btn-reset")?.click();
+    }
+  });
+
+  const enableBtn = document.getElementById("btn-enable-sensors");
+  if (enableBtn) {
+    enableBtn.addEventListener("click", async () => {
+      const granted = await sensors.requestPermissions();
+      if (statusEl) {
+        statusEl.textContent = granted
+          ? "Senzory sú aktívne (náklon doľava = riešenie, 2× zatrasenie = reset)."
+          : "Povolenie pre senzory bolo zamietnuté.";
+      }
+    });
+  }
+});
+
