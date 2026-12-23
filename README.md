@@ -4,9 +4,9 @@
 
 Interaktívna webová aplikácia (PWA) na riešenie zápalkových hlavolamov pre desktop aj mobilné zariadenia. Projekt bol vytvorený ako zadanie z predmetu **Webové technológie 1 (WEBTE1)**.
 
-* **Odkaz na aplikáciu:** [https://webte1.fei.stuba.sk/~xmoncolova/zadanie-final/ (URL na školskom serveri)]
+* **Odkaz na aplikáciu:** https://webte1.fei.stuba.sk/~xmoncolova/zadanie-final/ 
 * **Autori:**
-  * Jozef Pogran, krúžok
+  * Jozef Pogran
   * Barbora Moncoľová
 
 ---
