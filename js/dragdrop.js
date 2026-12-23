@@ -18,6 +18,10 @@ svg.addEventListener("pointerdown", (event) => {
         activeMatch = null;
         return;
     }
+    else if (disableDragDrop) {
+        statusMessage.textContent = "Pri zobrazení riešenia je pohyb zápaliek vypnutý!";
+        return;
+    }
     
     activeMatch = target;
 
@@ -64,6 +68,16 @@ svg.addEventListener("pointerup", () => {
 
     isDragging = false;
     document.body.classList.remove("dragging");
+
+    if (checkCurrentConfiguration(
+        getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 8
+    )) {
+        statusMessage.textContent = "Správne riešenie!";
+        disableDragDrop = true;
+        if (recording) {
+            stopRecording();
+        }
+    }
 });
 
 rotate_btn.addEventListener("click", () => {
@@ -72,6 +86,22 @@ rotate_btn.addEventListener("click", () => {
     }
     if (activeMatch.classList.contains("resetting")) {
         activeMatch.classList.remove("resetting");
+    }
+
+    if (checkCurrentConfiguration(
+        getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 8
+    )) {
+        statusMessage.textContent = "Správne riešenie!";
+        disableDragDrop = true;
+        if (recording) {
+            stopRecording();
+        }
+    }
+
+    if (showingSolution || disableDragDrop) {
+        disableDragDrop = true;
+        statusMessage.textContent = "Pri zobrazení riešenia je pohyb zápaliek vypnutý!";
+        return;
     }
 
     activeMatch.dataset.rot = Number(activeMatch.dataset.rot) + 45;

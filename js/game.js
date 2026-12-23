@@ -12,12 +12,14 @@ let currentPuzzle = null;
 let hintClicked = false;
 let allPuzzles;
 let selectedCategory = "numeric";
+let disableDragDrop = false;
+let showingSolution = false; 
 
 // counter kolkokrat pouzivatel klikol na "Zobrazit riesenie" aby sa dalo prepinat
 // medzi viacerymi moznymi rieseniami
 let solutionIndex = 0; 
 
-// vlozenie svg do game-board TODO: musim este doriesit responzivitu 
+// vlozenie svg do game-board
 const svg = document.createElementNS(svg_namespace, "svg");
 svg.setAttribute("viewBox", "0 0 800 350");
 svg.setAttribute("id", "svg");
@@ -147,6 +149,9 @@ document.getElementById("btn-reset").addEventListener("click", () => {
     }
     statusMessage.textContent = "";
     resetQuiz();
+    hintClicked = false;
+    disableDragDrop = false;
+    showingSolution = false;
 });
 
 buttonNext.addEventListener("click", async () => {
@@ -162,6 +167,12 @@ buttonNext.addEventListener("click", async () => {
     const progress = getCategoryProgress(selectedCategory, allPuzzles);
     puzzleCategoryProgress.textContent = `${progress.played} / ${progress.total}`;
     solutionIndex = 0;
+    hintClicked = false;
+    disableDragDrop = false;
+    showingSolution = false;
+    if (recording) {
+        stopRecording();
+    }
 });
 
 document.getElementById("btn-solution").addEventListener("click", () => {
@@ -190,6 +201,8 @@ document.getElementById("btn-solution").addEventListener("click", () => {
     }
     
     showSolution(currentPuzzle, solutionIndex);
+    disableDragDrop = true;
+    showingSolution = true;
     solutionIndex += 1;
 });
 
@@ -214,3 +227,60 @@ categorySelect.addEventListener("change", (event) => {
 });
 
 initialize();
+
+// helper function, ktora vrati pole formatu [[x,y,rot]] z pola zapaliek ako objektov
+function getCurrentCoordinates(matches) {
+    const retVal = [];
+    let helper = [];
+
+    for (const match of matches) {
+        helper = [match.dataset.x, match.dataset.y, match.dataset.rot];
+        retVal.push(helper);
+    }
+
+    return retVal;
+}
+
+function normalizePuzzleSolution(solution) {
+    const minX = Math.min(...solution.map((a) => a[0]));
+    const minY = Math.min(...solution.map((a) => a[1]));
+
+    const normalized = solution.map(([x, y, rot]) => [x - minX, y - minY, rot]);
+    return normalized;
+}
+
+/*(rotCurrent % 180) < (rotSolution % 180) + tolerance &&
+        (rotCurrent % 180) > (rotSolution % 180) - tolerance */
+function isAngleWithinTolerance(rotCurrent, rotSolution, tolerance) {
+    if (Math.abs((rotCurrent - rotSolution) % 180) <= tolerance) {
+        return true;
+    }
+    return false;
+}
+
+function checkCurrentConfiguration(current, solutions, radius=10) {
+    let flag = true;
+    const normalizedCurrent = normalizePuzzleSolution(current);
+
+    for (const solution of solutions) {
+        const normalizedSolution = normalizePuzzleSolution(solution);
+
+        for (const point of normalizedCurrent) {
+            const index = normalizedSolution.findIndex((solutionPoint) => 
+                Math.hypot(point[0] - solutionPoint[0], point[1] - solutionPoint[1])
+                <= radius && isAngleWithinTolerance(point[2], solutionPoint[2], 30)
+                
+            );
+
+            if (index === -1) {
+                flag = false;
+            }
+
+            normalizedSolution.splice(index, 1);
+        }
+        if (flag) {
+            return true;
+        }
+    }
+    return false;
+}
