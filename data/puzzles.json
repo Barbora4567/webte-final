@@ -274,86 +274,160 @@
     {
       "id": "log-1",
       "category": "logic",
-      "title": "Dva štvorce",
-      "description": "Presuň 2 zápalky tak, aby zo 6 zápaliek vznikol jeden štvorec a dve rovnaké ramená (domček).",
-      "hint": "Skús dve horné zápalky natočiť do tvaru strechy.",
-      "maxMoves": 2,
+      "title": "Plávajúca ryba",
+      "description": "Presuň práve 3 zápalky tak, aby ryba plávala doprava (bez prekrývania).",
+      "hint": "Presuň vrchnú plutvu, vrchný chvost a vrchnú časť tela dole tak, aby sa hlava otočila na druhú stranu.",
+      "maxMoves": 3,
       "initialMatches": [
-        [340, 220, 0], [310, 190, 90], [370, 190, 90], [340, 160, 0],
-        [400, 160, 0], [430, 190, 90]
+        [358, 154, 45],
+        [358, 196, -45],
+        [400, 154, -45],
+        [400, 196, 45],
+        [442, 154, 45],
+
+        [400, 112, 45],
+        [442, 196, -45],
+        [400, 238, -45]
       ],
       "solutions": [
         [
-          [340, 220, 0], [310, 190, 90], [370, 190, 90], [340, 160, 0],
-          [325, 130, 45], [355, 130, -45]
+          [402,282,225],[358,196,-45],[400,154,-45],[400,196,45],[352,247,45],[445,242,45],[442,196,-45],[400,238,-45]
         ]
       ]
     },
     {
       "id": "log-2",
       "category": "logic",
-      "title": "Zlož štvorec z 4 zápaliek",
-      "description": "Presuň a otoč zápalky tak, aby vytvorili jeden uzavretý štvorec.",
-      "hint": "Použi dve vodorovné (0°) a dve zvislé (90°) zápalky.",
-      "maxMoves": 4,
+      "title": "3 trojuholníky",
+      "description": "Presuň práve 2 zápalky tak, aby vznikli 3 trojuholníky.",
+      "hint": "Zober horné 2 zápalky veľkého trojuholníka a spoj ich s vrcholom malého trojuholníka.",
+      "maxMoves": 2,
       "initialMatches": [
-        [250, 175, 45], [320, 175, 45], [390, 175, 45], [460, 175, 45]
+        [310, 280, 0],
+        [370, 280, 0],
+        [430, 280, 0],
+        [490, 280, 0],
+
+        [355, 254, 60],
+        [385, 202, 60],
+        [445, 254, -60],
+        [415, 202, -60],
+
+        [295, 254, 60],
+        [325, 202, 60],
+        [355, 150, 60],
+        [505, 254, -60],
+        [475, 202, -60],
+        [445, 150, -60],
+
+        [385, 98, 60],
+        [415, 98, -60]
       ],
       "solutions": [
         [
-          [400, 145, 0], [400, 205, 0], [370, 175, 90], [430, 175, 90]
+          [310, 280, 0],
+          [370, 280, 0],
+          [430, 280, 0],
+          [490, 280, 0],
+
+          [355, 254, 60],
+          [385, 202, 60],
+          [445, 254, -60],
+          [415, 202, -60],
+
+          [295, 254, 60],
+          [325, 202, 60],
+          [355, 150, 60],
+          [505, 254, -60],
+          [475, 202, -60],
+          [445, 150, -60],
+
+          [385, 150, -60],
+          [415, 150, 60]
         ]
       ]
     },
     {
       "id": "log-3",
       "category": "logic",
-      "title": "Obráť trojuholník",
-      "description": "Presuň 1 zápalku tak, aby trojuholník smeroval špičkou nadol.",
-      "hint": "Presuň základňu trojuholníka nahor.",
-      "maxMoves": 1,
+      "title": "3 rovnaké štvorce",
+      "description": "Presuň práve 3 zápalky tak, aby vznikli presne 3 rovnaké štvorce.",
+      "hint": "Zober spodné zvislé zápalky a uzavri nimi ľavý, pravý a horný štvorec.",
+      "maxMoves": 3,
       "initialMatches": [
-        [400, 210, 0], [370, 165, 60], [430, 165, -60]
+        [340, 145, 0],
+        [400, 145, 0],
+        [460, 145, 0],
+        [340, 205, 0],
+        [400, 205, 0],
+        [460, 205, 0],
+
+        [370, 115, 90],
+        [430, 115, 90],
+        [370, 175, 90],
+        [430, 175, 90],
+
+        [370, 235, 90],
+        [430, 235, 90]
       ],
       "solutions": [
         [
-          [400, 120, 0], [370, 165, -60], [430, 165, 60]
+          [340,145,0],[400,145,0],[460,145,0],[340,205,0],[397,83,0],[460,205,0],[370,115,90],[430,115,90],[370,175,90],[430,175,90],[310,175,90],[490,175,90]
         ]
       ]
     },
     {
       "id": "log-4",
       "category": "logic",
-      "title": "Vytvor kríž",
-      "description": "Prelož a otoč 2 zápalky tak, aby vytvorili znamienko plus (+).",
-      "hint": "Jedna zápalka musí byť vodorovne (0°) a druhá zvislo (90°) cez jej stred.",
+      "title": "Čas 4:30",
+      "description": "Presuň práve 2 zápalky tak, aby sa zobrazil čas 4:30.",
+      "hint": "Z prvého štvorca presuň hornú zápalku dolu (vznikne 4) a z druhého štvorca presuň ľavú zápalku do stredu vodorovne.",
       "maxMoves": 2,
       "initialMatches": [
-        [350, 175, 0], [450, 175, 0]
+        [220, 145, 0],
+        [220, 205, 0],
+        [190, 175, 90],
+        [250, 175, 90],
+
+        [400, 145, 0],
+        [400, 205, 0],
+        [370, 175, 90],
+        [430, 175, 90],
+
+        [580, 145, 0],
+        [580, 205, 0],
+        [550, 175, 90],
+        [610, 175, 90]
       ],
       "solutions": [
         [
-          [400, 175, 0], [400, 175, 90]
+          [250,240,90],[220,205,0],[190,175,90],[250,175,90],[400,145,0],[400,205,0],[400,175,0],[430,175,90],[580,145,0],[580,205,0],[550,175,90],[610,175,90]
         ]
       ]
     },
     {
-      "id": "log-5",
-      "category": "logic",
-      "title": "Rovnaké trojuholníky",
-      "description": "Z piatich zápaliek vytvor dva susediace trojuholníky (kosoštvorec s uhlopriečkou).",
-      "hint": "Štyri zápalky tvoria vonkajší obvod a piata ho rozdeľuje stredom.",
-      "maxMoves": 2,
-      "initialMatches": [
-        [300, 175, 0], [360, 175, 0], [420, 175, 0], [480, 175, 0], [540, 175, 0]
-      ],
-      "solutions": [
-        [
-          [400, 175, 0],
-          [370, 140, 60], [430, 140, -60],
-          [370, 210, -60], [430, 210, 60]
-        ]
+    "id": "log-5",
+    "category": "logic",
+    "title": "Dva štvorce",
+    "description": "Presuň práve 2 zápalky tak, aby vznikli 2 rovnaké štvorce.",
+    "hint": "Zober sprava vodorovnú a zvislú zápalku a uzavri nimi spodný ľavý štvorec.",
+    "maxMoves": 2,
+    "initialMatches": [
+      [400, 115, 0],
+      [400, 175, 0],
+      [370, 145, 90],
+      [430, 145, 90],
+      [370, 205, 90],
+      [430, 205, 90],
+      [340, 175, 0],
+      [460, 175, 0]
+    ],
+    "solutions": [
+      [
+        [400,115,0],[400,175,0],[370,145,90],[430,145,90],[370,205,90],[311,209,90],[340,175,0],[338,235,0]
       ]
-    }
+    ]
+  }
+
   ]
 }
