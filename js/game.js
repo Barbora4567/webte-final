@@ -41,6 +41,15 @@ const headRy = 5;
 // Funkcia vytvory a nakresli novu zapalku so stredom v bode (x,y) a rotaciou rot
 function createAndDrawMatch(x, y, rot) {
     const match = document.createElementNS(svg_namespace, "g");
+
+    // Invisible larger touch target (26px tall instead of 6px)
+    //for easier manipulation on mobile
+    const hitbox = document.createElementNS(svg_namespace, "rect");
+    hitbox.setAttribute("x", `${-length / 2 - 8}`);
+    hitbox.setAttribute("y", "-13");
+    hitbox.setAttribute("width", `${length + 20}`);
+    hitbox.setAttribute("height", "30");
+    hitbox.setAttribute("fill", "transparent");
     
     const shaft = document.createElementNS(svg_namespace, "rect");
     shaft.setAttribute("x", `${-length/2}`);
