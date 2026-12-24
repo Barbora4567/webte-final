@@ -216,6 +216,7 @@ body.dragging * {
 }
 
 #status-message {
+  line-height: 1.5;
   min-height: 1.5rem;
   font-weight: 600;
   color: var(--color-primary-dark);

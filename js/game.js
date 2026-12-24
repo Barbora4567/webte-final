@@ -13,7 +13,8 @@ let hintClicked = false;
 let allPuzzles;
 let selectedCategory = "numeric";
 let disableDragDrop = false;
-let showingSolution = false; 
+let showingSolution = false; // kontroluje, ci je aktualne ukazane riesenie
+let animationInProgress = false; //Kontroluje priebeh animacie showSolution
 
 // counter kolkokrat pouzivatel klikol na "Zobrazit riesenie" aby sa dalo prepinat
 // medzi viacerymi moznymi rieseniami
@@ -133,6 +134,7 @@ function showSolution(currentPuzzle, solutionsIndex) {
 
         moveMatchAnimated(matchsticks[ii], destX, destY, destRot);
     }
+    animationInProgress = false;
 }
 
 function puzzleTitleDescription(currentPuzzle) {
@@ -146,6 +148,16 @@ function puzzleTitleDescription(currentPuzzle) {
     }
 }
 
+function isWithinStartingRadius(radius) {
+    for (const match of document.querySelectorAll("g")) {
+        if (!(Math.hypot(match.dataset.x - match.dataset.startingx, 
+            match.dataset.y - match.dataset.startingy) <= radius)) {
+            return false;
+        }
+    }
+    return true;
+}
+
 async function initialize() {
     allPuzzles = (await loadPuzzlesJson()).puzzles;
     buttonNext.click();
@@ -156,14 +168,30 @@ document.getElementById("btn-reset").addEventListener("click", () => {
         statusMessage.textContent = "Aktuálne nie je vybraný žiadny hlavolam.";
         return;
     }
+    
+    if (animationInProgress) {
+        statusMessage.textContent = "Kompletizuje sa animácia riešenia. \
+            Pred obnovením úlohy počkajte na jej dokončenie.";
+        return;
+    }
+
     statusMessage.textContent = "";
+
     resetQuiz();
+
+    //solutionIndex = 0;
     hintClicked = false;
     disableDragDrop = false;
     showingSolution = false;
 });
 
 buttonNext.addEventListener("click", async () => {
+    if (animationInProgress) {
+        statusMessage.textContent = "Kompletizuje sa animácia riešenia. \
+            Pred načítaním ďalšej úlohy počkajte na jej dokončenie.";
+        return;
+    }
+
     statusMessage.textContent = "";
 
     const puzzle = getNextPuzzle(selectedCategory, allPuzzles);
@@ -193,13 +221,19 @@ document.getElementById("btn-solution").addEventListener("click", () => {
     let numSolutions = currentPuzzle.solutions.length;
     solutionIndex %= numSolutions;
 
-    /* Note: Animacia spravneho riesenia z vychodzej pozicie je zatial nefunkcna. 
+    const indexCopy = solutionIndex;
+    animationInProgress = true;
 
-    resetQuiz();
-    setTimeout(function(){
-        showSolution(currentPuzzle, solutionIndex);
-    }, 750); 
-    */
+    if (!isWithinStartingRadius(5)) {
+        resetQuiz();
+        setTimeout(function(){
+            showSolution(currentPuzzle, indexCopy);
+        }, 1000); 
+    }
+    else {
+        showSolution(currentPuzzle, indexCopy);
+    }
+
     if (numSolutions > 1) {
         statusMessage.textContent = 
             `Riešenie ${solutionIndex + 1}/${numSolutions}.
@@ -209,7 +243,7 @@ document.getElementById("btn-solution").addEventListener("click", () => {
         statusMessage.textContent = `Riešenie ${solutionIndex + 1}/${numSolutions}`;
     }
     
-    showSolution(currentPuzzle, solutionIndex);
+    //showSolution(currentPuzzle, solutionIndex);
     disableDragDrop = true;
     showingSolution = true;
     solutionIndex += 1;
@@ -258,8 +292,6 @@ function normalizePuzzleSolution(solution) {
     return normalized;
 }
 
-/*(rotCurrent % 180) < (rotSolution % 180) + tolerance &&
-        (rotCurrent % 180) > (rotSolution % 180) - tolerance */
 function isAngleWithinTolerance(rotCurrent, rotSolution, tolerance) {
     if (Math.abs((rotCurrent - rotSolution) % 180) <= tolerance) {
         return true;
@@ -268,11 +300,11 @@ function isAngleWithinTolerance(rotCurrent, rotSolution, tolerance) {
 }
 
 function checkCurrentConfiguration(current, solutions, radius=10) {
-    let flag = true;
     const normalizedCurrent = normalizePuzzleSolution(current);
 
     for (const solution of solutions) {
         const normalizedSolution = normalizePuzzleSolution(solution);
+        let allIndicesFound = true;
 
         for (const point of normalizedCurrent) {
             const index = normalizedSolution.findIndex((solutionPoint) => 
@@ -282,12 +314,12 @@ function checkCurrentConfiguration(current, solutions, radius=10) {
             );
 
             if (index === -1) {
-                flag = false;
+                allIndicesFound = false;
             }
 
             normalizedSolution.splice(index, 1);
         }
-        if (flag) {
+        if (allIndicesFound) {
             return true;
         }
     }
