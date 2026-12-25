@@ -20,6 +20,7 @@ svg.addEventListener("pointerdown", (event) => {
     }
     else if (disableDragDrop) {
         statusMessage.textContent = "Pri zobrazení riešenia je pohyb zápaliek vypnutý!";
+        hintClicked = false;
         return;
     }
     
@@ -70,9 +71,10 @@ svg.addEventListener("pointerup", () => {
     document.body.classList.remove("dragging");
 
     if (checkCurrentConfiguration(
-        getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 8
+        getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 10
     )) {
         statusMessage.textContent = "Správne riešenie!";
+        hintClicked = false;
         disableDragDrop = true;
         if (recording) {
             stopRecording();
@@ -82,6 +84,8 @@ svg.addEventListener("pointerup", () => {
 
 rotate_btn.addEventListener("click", () => {
     if (!activeMatch) {
+        statusMessage.textContent = "Nie je vybraná žiadna zápalka!";
+        hintClicked = false;
         return;
     }
     if (activeMatch.classList.contains("resetting")) {
@@ -89,16 +93,17 @@ rotate_btn.addEventListener("click", () => {
     }
 
     if (checkCurrentConfiguration(
-        getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 8
+        getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 10
     )) {
         statusMessage.textContent = "Správne riešenie!";
+        hintClicked = false;
         disableDragDrop = true;
         if (recording) {
             stopRecording();
         }
     }
 
-    if (showingSolution || disableDragDrop) {
+    if (disableDragDrop) {
         disableDragDrop = true;
         statusMessage.textContent = "Pri zobrazení riešenia je pohyb zápaliek vypnutý!";
         return;

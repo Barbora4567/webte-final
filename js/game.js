@@ -13,7 +13,6 @@ let hintClicked = false;
 let allPuzzles;
 let selectedCategory = "numeric";
 let disableDragDrop = false;
-let showingSolution = false; // kontroluje, ci je aktualne ukazane riesenie
 let animationInProgress = false; //Kontroluje priebeh animacie showSolution
 
 // counter kolkokrat pouzivatel klikol na "Zobrazit riesenie" aby sa dalo prepinat
@@ -182,7 +181,6 @@ document.getElementById("btn-reset").addEventListener("click", () => {
     //solutionIndex = 0;
     hintClicked = false;
     disableDragDrop = false;
-    showingSolution = false;
 });
 
 buttonNext.addEventListener("click", async () => {
@@ -206,7 +204,6 @@ buttonNext.addEventListener("click", async () => {
     solutionIndex = 0;
     hintClicked = false;
     disableDragDrop = false;
-    showingSolution = false;
     if (recording) {
         stopRecording();
     }
@@ -245,7 +242,7 @@ document.getElementById("btn-solution").addEventListener("click", () => {
     
     //showSolution(currentPuzzle, solutionIndex);
     disableDragDrop = true;
-    showingSolution = true;
+    hintClicked = false;
     solutionIndex += 1;
 });
 
