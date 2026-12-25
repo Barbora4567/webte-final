@@ -306,7 +306,7 @@ function checkCurrentConfiguration(current, solutions, radius=10) {
         for (const point of normalizedCurrent) {
             const index = normalizedSolution.findIndex((solutionPoint) => 
                 Math.hypot(point[0] - solutionPoint[0], point[1] - solutionPoint[1])
-                <= radius && isAngleWithinTolerance(point[2], solutionPoint[2], 30)
+                <= radius && isAngleWithinTolerance(point[2], solutionPoint[2], 10)
                 
             );
 
