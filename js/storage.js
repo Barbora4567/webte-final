@@ -30,29 +30,23 @@ function getNextPuzzle(category, allPuzzles, currentPuzzleId = null) {
   const played = loadPlayed();
   const playedIds = played[category] || [];
 
-  // Only unsolved puzzles in their original order
+  // Only unsolved puzzles
   let available = categoryPuzzles.filter((p) => !playedIds.includes(p.id));
 
-  // If every puzzle in this category is solved, reset and start over
+  // If all puzzles in this category are solved, reset and start over
   if (available.length === 0) {
     played[category] = [];
     savePlayed(played);
     available = categoryPuzzles;
   }
 
-  // If there's no current puzzle (e.g. first load or switching categories), return the first unsolved one
-  if (!currentPuzzleId) {
-    return available[0];
+  // Avoid repeating the exact same puzzle twice in a row (when another option exists)
+  if (available.length > 1 && currentPuzzleId) {
+    available = available.filter((p) => p.id !== currentPuzzleId);
   }
 
-  // Find the current puzzle in the unsolved list and move to the next one (wrapping around)
-  const currentIndex = available.findIndex((p) => p.id === currentPuzzleId);
-  if (currentIndex === -1) {
-    return available[0];
-  }
-
-  const nextIndex = (currentIndex + 1) % available.length;
-  return available[nextIndex];
+  const randomIndex = Math.floor(Math.random() * available.length);
+  return available[randomIndex];
 }
 
 

@@ -66,7 +66,7 @@ function createAndDrawMatch(x, y, rot) {
     head.setAttribute("ry", `${headRy}`);
     head.setAttribute("fill", "crimson");
 
-    match.append(shaft, head);
+    match.append(hitbox, shaft, head);
     match.setAttribute("class", "matchstick");
     match.setAttribute("data-x", `${x}`);
     match.setAttribute("data-y", `${y}`);
@@ -107,7 +107,7 @@ function moveMatchAnimated(match, x, y, rot) {
 }
 
 function resetQuiz() {
-    const matchsticks = document.querySelectorAll("g");
+    const matchsticks = svg.querySelectorAll("g");
     for (const match of matchsticks) {
         const x = match.dataset.startingx;
         const y = match.dataset.startingy;
@@ -148,7 +148,7 @@ function puzzleTitleDescription(currentPuzzle) {
 }
 
 function isWithinStartingRadius(radius) {
-    for (const match of document.querySelectorAll("g")) {
+    for (const match of svg.querySelectorAll("g")) {
         if (!(Math.hypot(match.dataset.x - match.dataset.startingx, 
             match.dataset.y - match.dataset.startingy) <= radius)) {
             return false;
@@ -312,6 +312,7 @@ function checkCurrentConfiguration(current, solutions, radius=10) {
 
             if (index === -1) {
                 allIndicesFound = false;
+                break;
             }
 
             normalizedSolution.splice(index, 1);
