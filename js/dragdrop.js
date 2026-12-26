@@ -76,6 +76,9 @@ svg.addEventListener("pointerup", () => {
         statusMessage.textContent = "Správne riešenie!";
         hintClicked = false;
         disableDragDrop = true;
+        markPuzzlePlayed(selectedCategory, currentPuzzle.id);
+        const progress = getCategoryProgress(currentCategory, allPuzzles);
+        progressEl.textContent = `${progress.played} / ${progress.total}`;
         if (recording) {
             stopRecording();
         }
@@ -98,6 +101,9 @@ rotate_btn.addEventListener("click", () => {
         statusMessage.textContent = "Správne riešenie!";
         hintClicked = false;
         disableDragDrop = true;
+        markPuzzlePlayed(selectedCategory, currentPuzzle.id);
+        const progress = getCategoryProgress(currentCategory, allPuzzles);
+        progressEl.textContent = `${progress.played} / ${progress.total}`;
         if (recording) {
             stopRecording();
         }

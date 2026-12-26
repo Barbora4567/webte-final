@@ -23,25 +23,38 @@ function markPuzzlePlayed(category, puzzleId) {
   }
 }
 
-function getNextPuzzle(category, allPuzzles) {
+function getNextPuzzle(category, allPuzzles, currentPuzzleId = null) {
   const categoryPuzzles = allPuzzles.filter((p) => p.category === category);
   if (categoryPuzzles.length === 0) return null;
 
   const played = loadPlayed();
   const playedIds = played[category] || [];
 
+  // Only unsolved puzzles in their original order
   let available = categoryPuzzles.filter((p) => !playedIds.includes(p.id));
 
-  // if all games in category are played, reset
+  // If every puzzle in this category is solved, reset and start over
   if (available.length === 0) {
     played[category] = [];
     savePlayed(played);
     available = categoryPuzzles;
   }
 
-  const randomIndex = Math.floor(Math.random() * available.length);
-  return available[randomIndex];
+  // If there's no current puzzle (e.g. first load or switching categories), return the first unsolved one
+  if (!currentPuzzleId) {
+    return available[0];
+  }
+
+  // Find the current puzzle in the unsolved list and move to the next one (wrapping around)
+  const currentIndex = available.findIndex((p) => p.id === currentPuzzleId);
+  if (currentIndex === -1) {
+    return available[0];
+  }
+
+  const nextIndex = (currentIndex + 1) % available.length;
+  return available[nextIndex];
 }
+
 
 function getCategoryProgress(category, allPuzzles) {
   const categoryPuzzles = allPuzzles.filter((p) => p.category === category);

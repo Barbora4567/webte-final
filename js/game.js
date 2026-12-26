@@ -192,13 +192,13 @@ buttonNext.addEventListener("click", async () => {
 
     statusMessage.textContent = "";
 
-    const puzzle = getNextPuzzle(selectedCategory, allPuzzles);
+    const puzzle = getNextPuzzle(selectedCategory, allPuzzles, currentPuzzle?.id);
     
     renderQuiz(puzzle.initialMatches);
     currentPuzzle = puzzle;
     puzzleTitleDescription(currentPuzzle);
 
-    markPuzzlePlayed(selectedCategory, currentPuzzle.id);
+    //markPuzzlePlayed(selectedCategory, currentPuzzle.id);
     const progress = getCategoryProgress(selectedCategory, allPuzzles);
     puzzleCategoryProgress.textContent = `${progress.played} / ${progress.total}`;
     solutionIndex = 0;
