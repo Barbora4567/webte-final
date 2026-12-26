@@ -77,8 +77,8 @@ svg.addEventListener("pointerup", () => {
         hintClicked = false;
         disableDragDrop = true;
         markPuzzlePlayed(selectedCategory, currentPuzzle.id);
-        const progress = getCategoryProgress(currentCategory, allPuzzles);
-        progressEl.textContent = `${progress.played} / ${progress.total}`;
+        const progress = getCategoryProgress(selectedCategory, allPuzzles);
+        puzzleCategoryProgress.textContent = `${progress.played} / ${progress.total}`;
         if (recording) {
             stopRecording();
         }
@@ -102,8 +102,8 @@ rotate_btn.addEventListener("click", () => {
         hintClicked = false;
         disableDragDrop = true;
         markPuzzlePlayed(selectedCategory, currentPuzzle.id);
-        const progress = getCategoryProgress(currentCategory, allPuzzles);
-        progressEl.textContent = `${progress.played} / ${progress.total}`;
+        const progress = getCategoryProgress(selectedCategory, allPuzzles);
+        puzzleCategoryProgress.textContent = `${progress.played} / ${progress.total}`;
         if (recording) {
             stopRecording();
         }
