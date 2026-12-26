@@ -11,7 +11,9 @@ const ASSETS = [
   "./js/dragdrop.js",
   "./js/recorder.js",
   "./manifest.json",
-  "./favicon.png"
+  "./favicon.png",
+  "./img/icon-192.png",
+  "./img/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
