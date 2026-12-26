@@ -73,7 +73,6 @@ svg.addEventListener("pointerup", () => {
     if (checkCurrentConfiguration(
         getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 10
     )) {
-        statusMessage.textContent = "Správne riešenie!";
         hintClicked = false;
         disableDragDrop = true;
         markPuzzlePlayed(selectedCategory, currentPuzzle.id);
@@ -81,6 +80,10 @@ svg.addEventListener("pointerup", () => {
         puzzleCategoryProgress.textContent = `${progress.played} / ${progress.total}`;
         if (recording) {
             stopRecording();
+            statusMessage.textContent = "Správne riešenie! Nahrávanie ukončené.";
+        }
+        else {
+            statusMessage.textContent = "Správne riešenie!";
         }
     }
 });
@@ -95,20 +98,6 @@ rotate_btn.addEventListener("click", () => {
         activeMatch.classList.remove("resetting");
     }
 
-    if (checkCurrentConfiguration(
-        getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 10
-    )) {
-        statusMessage.textContent = "Správne riešenie!";
-        hintClicked = false;
-        disableDragDrop = true;
-        markPuzzlePlayed(selectedCategory, currentPuzzle.id);
-        const progress = getCategoryProgress(selectedCategory, allPuzzles);
-        puzzleCategoryProgress.textContent = `${progress.played} / ${progress.total}`;
-        if (recording) {
-            stopRecording();
-        }
-    }
-
     if (disableDragDrop) {
         disableDragDrop = true;
         statusMessage.textContent = "Pri zobrazení riešenia je pohyb zápaliek vypnutý!";
@@ -119,4 +108,21 @@ rotate_btn.addEventListener("click", () => {
     activeMatch.setAttribute("transform", 
         `translate(${Number(activeMatch.dataset.x)}, ${Number(activeMatch.dataset.y)}) 
         rotate(${Number(-activeMatch.dataset.rot)})`);
+
+    if (checkCurrentConfiguration(
+        getCurrentCoordinates(matchsticks), currentPuzzle.solutions, 10
+    )) {
+        hintClicked = false;
+        disableDragDrop = true;
+        markPuzzlePlayed(selectedCategory, currentPuzzle.id);
+        const progress = getCategoryProgress(selectedCategory, allPuzzles);
+        puzzleCategoryProgress.textContent = `${progress.played} / ${progress.total}`;
+        if (recording) {
+            stopRecording();
+            statusMessage.textContent = "Správne riešenie! Nahrávanie ukončené.";
+        }
+        else {
+            statusMessage.textContent = "Správne riešenie!";
+        }
+    }
 });

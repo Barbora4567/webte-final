@@ -84,12 +84,15 @@ function startRecording() {
 
     recorder.start();
     recordFrame();
+
+    recording = true;
 }
 
 function stopRecording() {
     if (recorder?.state === "recording") {
         cancelAnimationFrame(animationId);
         recorder.stop();
+        recording = false;
     }
 }
 
@@ -97,11 +100,9 @@ recordBtn.addEventListener("click", () => {
     if (recording) {
         statusMessage.textContent = "Nahrávanie ukončené!";
         stopRecording();
-        recording = false;
     }
     else {
         startRecording();
-        recording = true;
         statusMessage.textContent = "Nahrávanie spustené! Pre ukončenie klikni\
             znovu na tlačidlo, vyrieš hlavolam alebo prejdi na ďalší hlavolam.";
     }
