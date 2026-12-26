@@ -66,7 +66,7 @@ function createAndDrawMatch(x, y, rot) {
     head.setAttribute("ry", `${headRy}`);
     head.setAttribute("fill", "crimson");
 
-    match.append(shaft, head);
+    match.append(hitbox, shaft, head);
     match.setAttribute("class", "matchstick");
     match.setAttribute("data-x", `${x}`);
     match.setAttribute("data-y", `${y}`);
