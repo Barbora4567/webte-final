@@ -18,15 +18,17 @@ function drawRecordingFrame() {
     ctx.fillStyle = "#2b2d42";
     ctx.fillRect(0, 0, recordingCanvas.width, recordingCanvas.height);
 
-    for (const match of svg.querySelectorAll("g")) {
-        const x = match.dataset.x;
-        const y = match.dataset.y;
-        const rot = match.dataset.rot;
+    const inverse = svg.getScreenCTM().inverse();
 
-        // presunutie origin na zapalku a rotacia priestoru o uhol rot
+    for (const match of svg.querySelectorAll("g")) {
+        const matrix = inverse.multiply(match.getScreenCTM());
+
         ctx.save();
-        ctx.translate(Number(x), Number(y));
-        ctx.rotate(Number(-rot) * Math.PI / 180);
+        ctx.transform(
+            matrix.a, matrix.b,
+            matrix.c, matrix.d,
+            matrix.e, matrix.f
+        );
 
         // vykreslenie palicky zapalky
         ctx.fillStyle = "#D2A679";
@@ -99,11 +101,13 @@ function stopRecording() {
 recordBtn.addEventListener("click", () => {
     if (recording) {
         statusMessage.textContent = "Nahrávanie ukončené!";
+        hintClicked = false;
         stopRecording();
     }
     else {
         startRecording();
         statusMessage.textContent = "Nahrávanie spustené! Pre ukončenie klikni\
             znovu na tlačidlo, vyrieš hlavolam alebo prejdi na ďalší hlavolam.";
+        hintClicked = false;
     }
 });
