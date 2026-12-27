@@ -118,8 +118,13 @@ rotate_btn.addEventListener("click", () => {
         const progress = getCategoryProgress(selectedCategory, allPuzzles);
         puzzleCategoryProgress.textContent = `${progress.played} / ${progress.total}`;
         if (recording) {
-            stopRecording();
+            //stopRecording();
             statusMessage.textContent = "Správne riešenie! Nahrávanie ukončené.";
+
+            // Fix aby sa vykreslila aj posledna rotacia pred ukoncenim videa
+            setTimeout(() => {
+                stopRecording();
+            }, 300);
         }
         else {
             statusMessage.textContent = "Správne riešenie!";
