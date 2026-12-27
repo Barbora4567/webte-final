@@ -206,6 +206,7 @@ buttonNext.addEventListener("click", async () => {
     disableDragDrop = false;
     if (recording) {
         stopRecording();
+        statusMessage.textContent = "Nahrávanie ukončené.";
     }
 });
 
